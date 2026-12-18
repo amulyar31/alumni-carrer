@@ -24,11 +24,20 @@ import type { MentorCard, OpportunityItem } from '../types';
 
 const INDUSTRY_SECTORS = [
   'Cloud & Infrastructure',
+  'Cybersecurity & Defense',
   'Fintech & Payments',
   'AI & Applied ML',
   'Enterprise SaaS',
-  'Product Engineering',
-  'Venture & Strategy',
+  'IT Services & Consulting',
+];
+
+const PARTNER_COMPANIES = [
+  'Google',
+  'AWS',
+  'Wipro',
+  'TCS',
+  'Palo Alto Networks',
+  'Stripe',
 ];
 
 const DEMO_TESTIMONIALS = [
@@ -46,18 +55,18 @@ const DEMO_TESTIMONIALS = [
   },
   {
     quote:
-      'Having verified alumni share direct team openings alongside honest resume critiques made placement preparation structured and calm.',
+      'Reviewing my cloud threat model with a Google security engineer and practicing SOC triage with a Wipro mentor gave me total confidence for my cybersecurity placements.',
     name: 'Karthik Reddy',
-    context: 'B.Tech Data Science · Class of 2026 (Demo Data)',
+    context: 'B.Tech Cybersecurity · Class of 2026 (Demo Data)',
   },
 ];
 
 export function HomePage() {
   const { navigate } = useRouter();
   const [mentors, setMentors] = useState<MentorCard[]>([]);
-  const [allMentorCount, setAllMentorCount] = useState<number>(5);
+  const [allMentorCount, setAllMentorCount] = useState<number>(10);
   const [opportunities, setOpportunities] = useState<OpportunityItem[]>([]);
-  const [allOppCount, setAllOppCount] = useState<number>(4);
+  const [allOppCount, setAllOppCount] = useState<number>(9);
   const [loading, setLoading] = useState(true);
   const [heroImgError, setHeroImgError] = useState(false);
 
@@ -384,11 +393,11 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Industry Sectors Bar */}
+        {/* Industry Sectors & Alumni Employers Bar */}
         <section className="border-b border-white/[0.08] bg-[#14161A]/65">
           <div className="max-w-7xl mx-auto px-6 py-9 space-y-5 text-center">
             <p className="text-xs sm:text-sm font-medium text-[#9CA3AF]">
-              Building stronger connections across industries
+              Building stronger connections across industries & leading engineering employers
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 items-center">
               {INDUSTRY_SECTORS.map((sector) => (
@@ -398,6 +407,19 @@ export function HomePage() {
                 >
                   {sector}
                 </div>
+              ))}
+            </div>
+            <div className="pt-4 border-t border-white/[0.06] flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-[#6B7280]">
+              <span className="font-medium text-[#9CA3AF]">Alumni mentoring from:</span>
+              {PARTNER_COMPANIES.map((comp) => (
+                <button
+                  key={comp}
+                  type="button"
+                  onClick={() => navigate('/mentors')}
+                  className="font-display font-semibold text-[#D1D5DB] hover:text-white transition-colors"
+                >
+                  {comp}
+                </button>
               ))}
             </div>
           </div>

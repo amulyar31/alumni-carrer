@@ -172,7 +172,7 @@ export function MentorDirectoryPage() {
               type="text"
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Search alumni by name, designation, company (e.g. Stripe), industry, or skill..."
+              placeholder="Search alumni by name, designation, company (e.g. Google, AWS, Wipro, TCS), industry, or skill..."
               className="w-full pl-12 pr-4 py-3.5 rounded-xl text-sm dark-input"
             />
           </div>
@@ -207,7 +207,7 @@ export function MentorDirectoryPage() {
 
         {/* Interactive Department Segmented Tabs */}
         <div className="relative flex flex-wrap items-center gap-1.5 pt-1">
-          {['All', ...DEPARTMENTS.slice(0, 5)].map((dept) => (
+          {['All', ...DEPARTMENTS].map((dept) => (
             <button
               key={dept}
               type="button"
@@ -245,7 +245,7 @@ export function MentorDirectoryPage() {
                 type="text"
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
-                placeholder="Company (e.g. Stripe)"
+                placeholder="Company (e.g. Google, AWS, Wipro, TCS)"
                 className="px-3.5 py-2.5 rounded-xl text-sm dark-input"
               />
 

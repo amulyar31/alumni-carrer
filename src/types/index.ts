@@ -175,6 +175,7 @@ export interface NotificationItem {
 
 export const DEPARTMENTS = [
   'Computer Science & Engineering',
+  'Cybersecurity & Cloud Security',
   'Data Science & AI',
   'Business & Finance',
   'Electronics & Robotics',
