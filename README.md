@@ -1,11 +1,25 @@
-<div align="center">
+# AlumniConnect — Alumni Mentorship and Career Guidance Network
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+## Local Setup Instructions
 
-  <h1>Built with AI Studio</h2>
+1. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+2. **Configure environment variables**
+   Copy `.env.example` to `.env` and configure:
+   - `MONGODB_URI`: Your MongoDB connection string (for example `mongodb://localhost:27017/alumniconnect` or a MongoDB Atlas URI). When omitted, the server runs an in-memory Mongo-compatible store for immediate preview.
+   - `ADMIN_PASSCODE`: Optional server-side administrator passcode. When omitted, use the first-run administrator claim form on the Sign In page (`/login` -> Administrator tab) to create the initial admin credential.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+3. **Run in development**
+   ```bash
+   npm run dev
+   ```
+   The Express API and Vite frontend run together on `http://localhost:3000`.
 
-</div>
+4. **Build and run for production**
+   ```bash
+   npm run build
+   npm start
+   ```

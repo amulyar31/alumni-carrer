@@ -1,0 +1,6 @@
+{
+  "name": "AlumniConnect",
+  "description": "Alumni Mentorship and Career Guidance Network connecting college students with verified alumni mentors for career guidance, internships, and placement support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
